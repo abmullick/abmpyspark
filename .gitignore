@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# IDE and OS specific
+.idea/
+.vscode/
+.DS_Store
+
+# Dependencies & Environment
+venv/
+env/
+.env
+
+# Sensitive Information - VERY IMPORTANT
+setup/creds
+
+# Data, Logs, and Large Files
+data/
+setup/jars/
+*.csv
+*.json
+*.log
+
+# Spark generated directories
+spark-warehouse/
+spark-events/
+metastore_db/
