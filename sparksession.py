@@ -1,3 +1,5 @@
+#Author: Abhisek Basu Mullick
+
 import os
 from pyspark.sql import SparkSession as ss
 from common_env_parameter import SPARK_WAREHOUSE_DIR, SPARK_EVENT_LOG_DIR
