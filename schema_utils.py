@@ -1,6 +1,5 @@
 # Author: Abhisek Basu Mullick
 from pyspark.sql import SparkSession
-from pyspark.sql.types import StructType
 import json
 import os
 
