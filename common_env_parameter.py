@@ -1,7 +1,12 @@
 import os
 
+
 # --- Core Paths ---
 HOME_DIR = os.path.expanduser("~")
+USER_MOUNT_DIR = "/mnt/c/Users/"
+CURRENT_USER = os.path.basename(os.path.normpath(HOME_DIR))
+CURRENT_USER_MOUNT_DIR = os.path.join(USER_MOUNT_DIR, CURRENT_USER)
+USER_DATA_DIR = os.path.join(CURRENT_USER_MOUNT_DIR, "data")
 PROJECT_ROOT = os.path.join(HOME_DIR, "projects")
 JARS_DIR = os.path.join(PROJECT_ROOT, "setup/jars")
 CREDS_FILE = os.path.join(PROJECT_ROOT, "setup/creds")

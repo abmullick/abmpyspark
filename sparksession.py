@@ -1,6 +1,7 @@
 #Author: Abhisek Basu Mullick
 
 import os
+import sys
 from pyspark.sql import SparkSession as ss
 from common_env_parameter import SPARK_WAREHOUSE_DIR, SPARK_EVENT_LOG_DIR
 
@@ -29,9 +30,16 @@ def create_spark_session(config : dict) -> ss:
     Returns:
         ss: A fully configured SparkSession instance ready for use.
     """
+    # Dynamically build the list of JARs to include
+    jar_paths = []
+    if 'postgres_jar_path' in config:
+        jar_paths.append(config['postgres_jar_path'])
+    if 'iceberg_jar_path' in config:
+        jar_paths.append(config['iceberg_jar_path'])
+
     # Create a spark session for Iceberg and PostgreSQL
-    builder = (ss.builder.appName("IcebergPipeline")
-                 .config("spark.jars", f"{config['postgres_jar_path']},{config['iceberg_jar_path']}")
+    builder = (ss.builder.appName(config.get("app_name", "PySparkApp"))
+                 .config("spark.jars", ",".join(jar_paths))
                  # Iceberg Extensions
                  .config("spark.sql.extensions", "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
                  )
