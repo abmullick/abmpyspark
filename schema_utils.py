@@ -22,26 +22,23 @@ def infer_and_save_schema(spark: SparkSession, input_path: str, file_format: str
     print(f"Attempting to infer schema from: {input_path}...")
     print(f"Schema will be saved to: {schema_output_path}")
 
-    # 2. Set reader options based on the provided file format
-    reader = spark.read.option("inferSchema", "true")
     normalized_format = file_format.lower()
-
-    if normalized_format == 'csv':
-        reader = reader.option("header", "true")
-        print("Detected CSV format.")
-    elif normalized_format == 'json':
-        reader = reader.option("multiLine", "true")
-        print("Detected JSON format.")
-    else:
-        print(f"Error: Unsupported file format '{normalized_format}'. Only 'csv' and 'json' are supported.")
-        return
     
     try:
-        # 3. Read the data and get the schema
-        df = reader.format(normalized_format).load(input_path)
+        # 2. Read the data and get the schema in a single step
+        if normalized_format == 'csv':
+            print("Detected CSV format.")
+            df = spark.read.option("header", "true").option("inferSchema", "true").csv(input_path)
+        elif normalized_format == 'json':
+            print("Detected JSON format.")
+            df = spark.read.option("multiLine", "true").option("inferSchema", "true").json(input_path)
+        else:
+            print(f"Error: Unsupported file format '{normalized_format}'. Only 'csv' and 'json' are supported.")
+            return
+
         schema_json = df.schema.json()
         
-        # 4. Save the schema to the specified file with nice formatting.
+        # 3. Save the schema to the specified file with nice formatting.
         os.makedirs(schema_output_dir, exist_ok=True)
         with open(schema_output_path, "w") as f:
             json.dump(json.loads(schema_json), f, indent=4)
