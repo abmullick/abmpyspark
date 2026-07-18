@@ -36,12 +36,15 @@ def infer_and_save_schema(spark: SparkSession, input_path: str, file_format: str
             print(f"Error: Unsupported file format '{normalized_format}'. Only 'csv' and 'json' are supported.")
             return
 
-        schema_json = df.schema.json()
+        # Get the schema as a JSON string from the DataFrame
+        schema_json_string = df.schema.json()
+        # Parse the string into a Python dictionary to prepare for pretty-printing
+        schema_dict = json.loads(schema_json_string)
         
         # 3. Save the schema to the specified file with nice formatting.
         os.makedirs(schema_output_dir, exist_ok=True)
         with open(schema_output_path, "w") as f:
-            json.dump(json.loads(schema_json), f, indent=4)
+            json.dump(schema_dict, f, indent=4)
 
         print(f"Schema successfully saved to: {schema_output_path}")
 
